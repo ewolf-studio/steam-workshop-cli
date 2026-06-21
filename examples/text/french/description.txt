@@ -1,0 +1,7 @@
+[h1]Objet d'exemple[/h1]
+Une courte description affichee sur la page Workshop. La BBCode Steam est supportee.
+
+[list]
+[*]Fonctionnalite une
+[*]Fonctionnalite deux
+[/list]

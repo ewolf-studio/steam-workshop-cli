@@ -1,0 +1,7 @@
+[h1]Sample Item[/h1]
+A short description shown on the Workshop page. Steam BBCode is supported.
+
+[list]
+[*]Feature one
+[*]Feature two
+[/list]

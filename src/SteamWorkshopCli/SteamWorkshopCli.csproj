@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Built against net8 (LTS) but allowed to run on a newer installed runtime. -->
+    <RollForward>Major</RollForward>
+    <AssemblyName>steam-workshop-cli</AssemblyName>
+    <RootNamespace>SteamWorkshopCli</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Facepunch.Steamworks" Version="2.3.3" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!-- The NuGet package ships the native redistributable under content/, which SDK-style
+       projects do not copy automatically. Force it next to the executable. -->
+  <ItemGroup>
+    <None Include="$(PkgFacepunch_Steamworks)\content\steam_api64.dll"
+          Condition="Exists('$(PkgFacepunch_Steamworks)\content\steam_api64.dll')">
+      <Link>steam_api64.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

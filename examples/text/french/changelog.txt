@@ -1,0 +1,5 @@
+[h2]Mise a jour d'exemple[/h2]
+[list]
+[*]Correction d'un probleme.
+[*]Ajout d'une autre chose.
+[/list]

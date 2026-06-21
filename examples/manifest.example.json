@@ -1,0 +1,21 @@
+{
+  "appId": 294100,
+  "publishedFileId": 3733416045,
+  "contentFolder": "sample-content",
+  "visibility": "private",
+  "tags": ["1.6"],
+  "defaultLanguage": "english",
+  "languages": [
+    {
+      "lang": "english",
+      "title": "Sample Item",
+      "descriptionFile": "text/english/description.txt",
+      "changelogFile": "text/english/changelog.txt"
+    },
+    {
+      "lang": "french",
+      "descriptionFile": "text/french/description.txt",
+      "changelogFile": "text/french/changelog.txt"
+    }
+  ]
+}
