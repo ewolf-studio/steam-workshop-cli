@@ -12,16 +12,23 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Facepunch.Steamworks" Version="2.3.3" GeneratePathProperty="true" />
+  <!-- Facepunch.Steamworks ships one assembly per platform (vendored as a submodule).
+       Pick by target RID: linux-x64 uses the Posix build, everything else the Win64 build.
+       The Win64 build also flows steam_api64.dll to our output; the Posix build does not
+       bundle the native, so we supply libsteam_api.so below. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+    <ProjectReference Include="..\..\external\Facepunch.Steamworks\Facepunch.Steamworks\Facepunch.Steamworks.Posix.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' != 'linux-x64'">
+    <ProjectReference Include="..\..\external\Facepunch.Steamworks\Facepunch.Steamworks\Facepunch.Steamworks.Win64.csproj" />
   </ItemGroup>
 
-  <!-- The NuGet package ships the native redistributable under content/, which SDK-style
-       projects do not copy automatically. Force it next to the executable. -->
-  <ItemGroup>
-    <None Include="$(PkgFacepunch_Steamworks)\content\steam_api64.dll"
-          Condition="Exists('$(PkgFacepunch_Steamworks)\content\steam_api64.dll')">
-      <Link>steam_api64.dll</Link>
+  <!-- Steam native for linux-x64 publishes. Drop the Steamworks SDK redistributable at
+       native/linux-x64/libsteam_api.so (not committed, see native/linux-x64/README.md). -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64'">
+    <None Include="..\..\native\linux-x64\libsteam_api.so"
+          Condition="Exists('..\..\native\linux-x64\libsteam_api.so')">
+      <Link>libsteam_api.so</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

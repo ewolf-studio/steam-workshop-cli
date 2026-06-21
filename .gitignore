@@ -12,3 +12,8 @@ obj/
 ## Steam
 # Written at runtime to tell the Steam API which app this process acts as.
 steam_appid.txt
+
+## Native redistributables (Valve binaries, not committed)
+native/**/*.so
+native/**/*.dll
+native/**/*.dylib

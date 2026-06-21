@@ -18,19 +18,36 @@ release can ship its changelog translated into every language in one run.
 
 - The **Steam client must be running and logged in** with an account that **owns the target app**.
   Publishing attaches to that live session (there is no headless web API for uploading Workshop content).
-- **Windows x64** for now: the bundled native (`steam_api64.dll`) comes from the
-  `Facepunch.Steamworks` package, which is Win64 only. Linux support needs a Linux
-  `libsteam_api.so` and a Linux build of the wrapper (planned).
+- **Windows x64 and Linux x64** are supported. The wrapper (Facepunch.Steamworks) is vendored as a
+  git submodule and built per platform.
 - .NET 8 SDK or newer to build.
 
+This repo uses a submodule, so clone it with:
+
+```
+git clone --recursive <repo-url>
+# or, after a plain clone:
+git submodule update --init --recursive
+```
+
 ## Build
+
+Windows (x64):
 
 ```
 dotnet build src/SteamWorkshopCli/SteamWorkshopCli.csproj -c Release
 ```
 
-The executable lands in `src/SteamWorkshopCli/bin/Release/net8.0/steam-workshop-cli.exe`,
-with `steam_api64.dll` copied next to it.
+The Windows native (`steam_api64.dll`) is bundled by the submodule and copied next to the executable.
+
+Linux (x64), self contained:
+
+```
+dotnet publish src/SteamWorkshopCli/SteamWorkshopCli.csproj -c Release -r linux-x64 --self-contained
+```
+
+Drop `libsteam_api.so` into `native/linux-x64/` first (see
+[`native/linux-x64/README.md`](native/linux-x64/README.md)); it is copied next to the executable.
 
 ## Usage
 
