@@ -26,5 +26,12 @@ public sealed class SteamSession : IDisposable
         return new SteamSession();
     }
 
-    public void Dispose() => SteamClient.Shutdown();
+    public void Dispose()
+    {
+        // Intentionally does NOT call SteamClient.Shutdown(). In asyncCallbacks mode Facepunch's
+        // shutdown races its own dispatch loop and the native pipe asserts
+        // (!m_bOutstandingCallback), segfaulting the process *after* the work is done and turning
+        // a success into exit 139. This CLI is short-lived, so process exit releases the Steam
+        // pipe instead; Steam detects the gone process and drops the session cleanly.
+    }
 }
