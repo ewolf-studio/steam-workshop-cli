@@ -43,6 +43,8 @@ try
 catch (Exception ex)
 {
     Console.Error.WriteLine("error: " + ex.Message);
+    for (var inner = ex.InnerException; inner is not null; inner = inner.InnerException)
+        Console.Error.WriteLine("caused by: " + inner.GetType().Name + ": " + inner.Message);
     return 1;
 }
 
