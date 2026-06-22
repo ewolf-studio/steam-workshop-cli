@@ -35,10 +35,13 @@ public static class PublishCommand
         editor = editor
             .ForAppId(manifest.AppId)
             .WithContent(manifest.ContentFolder)
-            .InLanguage(defaultLang.Lang)
-            .WithDescription(ReadText(defaultLang.DescriptionFile))
-            .WithChangeLog(ReadText(defaultLang.ChangelogFile));
+            .InLanguage(defaultLang.Lang);
 
+        // Only set metadata fields the manifest actually provides. Submitting an empty value
+        // would overwrite the existing (localized) Workshop description/change note, so an
+        // update that only ships change notes must leave description and title untouched.
+        if (defaultLang.DescriptionFile is not null) editor = editor.WithDescription(ReadText(defaultLang.DescriptionFile));
+        if (defaultLang.ChangelogFile is not null) editor = editor.WithChangeLog(ReadText(defaultLang.ChangelogFile));
         if (defaultLang.Title is not null) editor = editor.WithTitle(defaultLang.Title);
         if (manifest.PreviewFile is not null) editor = editor.WithPreviewFile(manifest.PreviewFile);
         editor = ApplyVisibility(editor, manifest.Visibility);
